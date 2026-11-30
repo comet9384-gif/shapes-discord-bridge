@@ -1,17 +1,28 @@
-# Shapes.inc ↔ Discord Bridge
+# Shapes.inc <-> Discord Bridge
 
-Bridge between Shapes.inc bots and Discord bots — enables cross-platform messaging and command routing.
+Bridge between Shapes.inc bots and Discord bots: forwards messages and routes commands between the two platforms.
 
-## Overview
-
-This project provides a bridge between Shapes.inc and Discord, allowing bots on both platforms to communicate and route commands across platforms.
+## Features
+- Message forwarding Shapes.inc -> Discord and Discord -> Shapes.inc
+- Command routing across platforms
+- Configuration via environment variables
 
 ## Setup
+```bash
+npm install
+cp .env.example .env
+# fill in both bot tokens
+npm start
+```
 
-1. Clone the repository
-2. Configure your Shapes.inc and Discord bot tokens
-3. Run the bridge server
+## Configuration
+See `.env.example` for all variables.
+
+## Structure
+- `src/index.js` - entry point
+- `src/discord.js` - Discord client (discord.js)
+- `src/shapes.js` - Shapes.inc client (WebSocket)
+- `src/router.js` - message and command routing
 
 ## License
-
 MIT
